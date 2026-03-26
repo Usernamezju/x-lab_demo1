@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}AI烹饪反馈平台 · 首页{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<div class="text-center py-14">
+  <div class="text-6xl mb-4">🤖🍳</div>
+  <h1 class="text-4xl font-bold text-gray-800 mb-3">AI烹饪用户反馈平台</h1>
+  <p class="text-lg text-gray-500 max-w-xl mx-auto mb-10">
+    帮助玉湖餐厅AI烹饪设备收集真实用户数据，<br>用反馈驱动产品持续优化
+  </p>
+
+  <!-- Stats -->
+  <div class="flex justify-center gap-6 mb-10 flex-wrap">
+    <div class="bg-white rounded-2xl shadow-sm px-8 py-5 min-w-32">
+      <div class="text-3xl font-bold text-amber-500">{{ total }}</div>
+      <div class="text-xs text-gray-400 mt-1">反馈总数</div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm px-8 py-5 min-w-32">
+      <div class="text-3xl font-bold text-amber-500">{{ avg }}</div>
+      <div class="text-xs text-gray-400 mt-1">平均评分</div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm px-8 py-5 min-w-32">
+      <div class="text-3xl font-bold text-green-500">{{ return_rate }}%</div>
+      <div class="text-xs text-gray-400 mt-1">愿意回头</div>
+    </div>
+  </div>
+
+  <!-- CTA Buttons -->
+  <div class="flex justify-center gap-4 flex-wrap">
+    <a href="/feedback" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-xl font-semibold text-base transition shadow">
+      提交使用反馈
+    </a>
+    <a href="/enterprise" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-8 py-3 rounded-xl font-semibold text-base transition shadow-sm">
+      企业合作对接
+    </a>
+    <a href="/admin/dashboard" class="bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-xl font-semibold text-base transition shadow">
+      查看数据看板
+    </a>
+  </div>
+</div>
+
+<!-- Value Props -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+  <div class="bg-white rounded-2xl p-6 shadow-sm">
+    <div class="text-3xl mb-3">📊</div>
+    <h3 class="font-bold text-gray-800 mb-1">真实数据收集</h3>
+    <p class="text-sm text-gray-500">系统化收集口味偏好、满意度与改进建议，生成结构化分析报告</p>
+  </div>
+  <div class="bg-white rounded-2xl p-6 shadow-sm">
+    <div class="text-3xl mb-3">🔄</div>
+    <h3 class="font-bold text-gray-800 mb-1">反馈优化闭环</h3>
+    <p class="text-sm text-gray-500">用户反馈 → 数据分析 → 产品优化，帮助AI烹饪设备持续迭代</p>
+  </div>
+  <div class="bg-white rounded-2xl p-6 shadow-sm">
+    <div class="text-3xl mb-3">🤝</div>
+    <h3 class="font-bold text-gray-800 mb-1">企业对接通道</h3>
+    <p class="text-sm text-gray-500">为AI烹饪设备厂商提供真实用户数据支持，助力商业合作洽谈</p>
+  </div>
+</div>
+
+{% endblock %}

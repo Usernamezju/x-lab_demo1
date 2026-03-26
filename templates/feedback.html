@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}提交反馈{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-800 mb-1">提交使用反馈</h1>
+  <p class="text-gray-400 mb-8 text-sm">您的每一条反馈都将直接影响AI烹饪设备的优化方向</p>
+
+  <form method="POST" class="space-y-5">
+
+    <!-- 菜品 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <label class="block font-semibold text-gray-700 mb-3">您今天尝试了哪道菜？</label>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {% for dish in dishes %}
+        <label class="cursor-pointer">
+          <input type="radio" name="dish_name" value="{{ dish }}" class="sr-only peer" {% if loop.first %}checked{% endif %}>
+          <div class="p-2 text-center text-sm rounded-xl border-2 border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 hover:border-amber-300 transition font-medium">{{ dish }}</div>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 评分 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm space-y-5">
+      <h3 class="font-semibold text-gray-700">各维度评分 <span class="text-xs text-gray-400 font-normal">（1=非常差，5=非常好）</span></h3>
+      {% for field, label in [('overall_rating','综合评分'),('taste_rating','口味评分'),('variety_rating','品种多样性'),('price_rating','性价比')] %}
+      <div>
+        <div class="text-sm text-gray-600 mb-2">{{ label }}</div>
+        <div class="flex gap-2">
+          {% for i in range(1,6) %}
+          <label class="cursor-pointer">
+            <input type="radio" name="{{ field }}" value="{{ i }}" class="sr-only peer" {% if i==3 %}checked{% endif %}>
+            <div class="w-10 h-10 flex items-center justify-center rounded-lg border-2 border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white hover:border-amber-300 transition font-bold text-sm">{{ i }}</div>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- 是否回头 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <label class="block font-semibold text-gray-700 mb-3">下次还会来吃AI烹饪吗？</label>
+      <div class="flex gap-3">
+        {% for val, lbl in [('yes','会来'),('maybe','可能'),('no','不会')] %}
+        <label class="flex-1 cursor-pointer">
+          <input type="radio" name="would_return" value="{{ val }}" class="sr-only peer" {% if val=='maybe' %}checked{% endif %}>
+          <div class="p-3 text-center rounded-xl border-2 border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 hover:border-amber-300 transition font-medium text-sm">{{ lbl }}</div>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 主要不满 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <label class="block font-semibold text-gray-700 mb-3">最主要的不满是？<span class="text-xs text-gray-400 font-normal">（可不选）</span></label>
+      <div class="grid grid-cols-2 gap-2">
+        {% for c in complaints %}
+        <label class="cursor-pointer">
+          <input type="radio" name="main_complaint" value="{{ c }}" class="sr-only peer">
+          <div class="p-2 text-center text-sm rounded-lg border border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 hover:border-amber-300 transition">{{ c }}</div>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 建议 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <label class="block font-semibold text-gray-700 mb-2">您最希望AI烹饪改进什么？</label>
+      <textarea name="suggestion" rows="3" placeholder="随便说说，我们认真看..."
+        class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-400 resize-none"></textarea>
+    </div>
+
+    <!-- 身份 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <label class="block font-semibold text-gray-700 mb-3">您是？</label>
+      <div class="flex gap-3 flex-wrap">
+        {% for v in ['本科生','研究生','教职工','访客'] %}
+        <label class="cursor-pointer">
+          <input type="radio" name="user_identity" value="{{ v }}" class="sr-only peer" {% if loop.first %}checked{% endif %}>
+          <div class="px-4 py-2 rounded-xl border-2 border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 hover:border-amber-300 transition text-sm font-medium">{{ v }}</div>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-bold text-base transition shadow-md">
+      提交反馈
+    </button>
+  </form>
+</div>
+{% endblock %}
